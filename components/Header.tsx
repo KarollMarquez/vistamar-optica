@@ -56,7 +56,16 @@ const Header: React.FC = () => {
           >
             <IconMap.facebook className="w-5 h-5" />
           </a>
-          <a 
+          <a
+            href="https://www.tiktok.com/@vistamar.optica"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hover:text-blue-600 transition-colors flex items-center justify-center p-2 rounded-full ${isScrolled ? 'text-gray-800' : 'text-white/90'}`}
+            title="TikTok"
+          >
+            <IconMap.tiktok className="w-5 h-5" />
+          </a>
+          <a
             href={`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`}
             className="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-black transition-all shadow-md shadow-blue-600/10 active:scale-95"
           >

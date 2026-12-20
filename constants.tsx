@@ -6,6 +6,7 @@ export const OWNER_EMAIL = "vistamaroptica2014@hotmail.com";
 export const OPTICA_ADDRESS = "Éxito Murillo, Barranquilla, Colombia";
 export const INSTAGRAM_URL = "https://www.instagram.com/vistamar_optica/";
 export const FACEBOOK_URL = "https://www.facebook.com/VISTAMAROPTICA1/";
+export const TIKTOK_URL = "https://www.tiktok.com/@vistamar.optica";
 
 export const INITIAL_FRAMES: Frame[] = [
   {

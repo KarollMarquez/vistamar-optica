@@ -1,126 +1,48 @@
-
 import React, { useState } from 'react';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import VirtualTryOn from './components/VirtualTryOn';
-import Services from './components/Services';
-import Testimonials from './components/Testimonials';
-import Location from './components/Location';
+import { ArrowRight, CalendarDays, Clock3, Eye, Layers3, LocateFixed, MapPin, MessageCircle, Monitor, Sparkles, Sun, Target, X } from 'lucide-react';
 import BookingModal from './components/BookingModal';
-import { IconMap } from './components/Icons';
 import { WHATSAPP_NUMBER } from './constants';
 
+const services = [
+  ['Examen visual', 'Revisamos tu salud visual con equipos digitales. Es gratis cuando compras tus lentes con nosotros.', Eye],
+  ['Filtro Blue UV', 'Lentes pensados para quienes pasan horas frente a pantallas y quieren menos cansancio visual.', Monitor],
+  ['Lentes Transitions', 'Fotosensibles: se oscurecen con el sol y se aclaran en interiores, sin cambiar de gafas.', Sun],
+  ['Lentes de contacto', 'Adaptación personalizada y marcas de última generación.', Target],
+  ['Lentes progresivos', 'Un solo lente para ver de cerca, a media distancia y de lejos. Te explicamos cómo adaptarte.', Layers3],
+  ['Monturas y asesoría', 'Te ayudamos a escoger el marco que va con tu rostro y tu estilo. Desde $120.000.', Sparkles],
+];
+const frames = [
+  { name: 'Monturas de diseño', image: '/images/hero-glasses.jpg', featured: true },
+  { name: 'Modelo clásico', image: '/images/Gemini_Generated_Image_4t07d64t07d64t07-removebg-preview.png' },
+  { name: 'Modelo moderno', image: '/images/Gemini_Generated_Image_ikt88nikt88nikt8-removebg-preview.png' },
+  { name: 'Modelo elegante', image: '/images/Gemini_Generated_Image_lgnzazlgnzazlgnz-removebg-preview.png' },
+  { name: 'Estilo para cada rostro', image: '/images/frame-feature.png' },
+  { name: 'Nuevos diseños', image: '/images/frame-alt.png' },
+];
+const whatsapp = `https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`;
+
 const App: React.FC = () => {
-  const [isBookingOpen, setIsBookingOpen] = useState(false);
-
-  return (
-    <div className="min-h-screen bg-white selection:bg-blue-600 selection:text-white">
-      <Header />
-      
-      <main>
-        <Hero onOpenBooking={() => setIsBookingOpen(true)} />
-        
-        {/* Differential Section */}
-        <section className="bg-blue-600 py-12">
-          <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-white text-center">
-            <div className="space-y-1">
-              <h4 className="text-3xl md:text-4xl font-black">20+</h4>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Años Experiencia</p>
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-3xl md:text-4xl font-black">10k+</h4>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Pacientes Felices</p>
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-3xl md:text-4xl font-black">100%</h4>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Adaptación</p>
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-3xl md:text-4xl font-black">IA</h4>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Tech Probador</p>
-            </div>
-          </div>
-        </section>
-
-        <Services />
-        
-        <VirtualTryOn />
-        
-        <Testimonials />
-        
-        <Location />
-      </main>
-
-      <footer className="bg-zinc-950 text-white py-16 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-12 pb-12 border-b border-white/5">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
-                <IconMap.eye className="w-7 h-7" />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-2xl font-black tracking-tighter">VISTAMAR ÓPTICA</span>
-                <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-blue-600">Estilo & Salud Visual</span>
-              </div>
-            </div>
-            <div className="flex flex-wrap justify-center gap-10 text-xs font-black uppercase tracking-widest text-gray-500">
-              <a href="#" className="hover:text-blue-600 transition-colors">Privacidad</a>
-              <a href="#" className="hover:text-blue-600 transition-colors">Términos</a>
-              <a href="#" className="hover:text-blue-600 transition-colors">Garantía</a>
-              <a href="#inicio" className="hover:text-blue-600 transition-colors">Volver Arriba</a>
-            </div>
-          </div>
-          <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-600 text-[10px] font-bold uppercase tracking-widest">
-            <p>© 2026 Vistamar Óptica. Hecho con precisión en Barranquilla.</p>
-            <div className="flex gap-4">
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
-                title="WhatsApp"
-              >
-                <IconMap.phone className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.instagram.com/vistamar_optica/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
-                title="Instagram"
-              >
-                <IconMap.instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.facebook.com/VISTAMAROPTICA1/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
-                title="Facebook"
-              >
-                <IconMap.facebook className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
-
-      {/* WhatsApp Floating Button */}
-      <a 
-        href={`https://wa.me/${WHATSAPP_NUMBER.replace('+', '')}`}
-        className="fixed bottom-6 right-6 z-50 bg-blue-600 text-white p-4 rounded-full shadow-2xl shadow-blue-600/30 hover:scale-110 active:scale-95 transition-all flex items-center justify-center group"
-      >
-        <IconMap.phone className="w-6 h-6" />
-        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-500 font-bold whitespace-nowrap">¿Necesitas ayuda?</span>
-      </a>
-
-      {/* Modals */}
-      <BookingModal 
-        isOpen={isBookingOpen} 
-        onClose={() => setIsBookingOpen(false)} 
-      />
-    </div>
-  );
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <div className="site-shell">
+    <div className="topbar">Éxito Murillo, carrera 27 · Lunes a sábado 9:00 am – 7:00 pm · Domingos hasta las 3:00 pm</div>
+    <header className="site-header">
+      <a className="brand" href="#inicio" aria-label="Vistamar Óptica"><img src="/images/logo_vistamar.png" alt="Vistamar Óptica" /></a>
+      <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú">{menuOpen ? <X /> : <span>☰</span>}</button>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        <a href="#servicios" onClick={() => setMenuOpen(false)}>Servicios</a><a href="#monturas" onClick={() => setMenuOpen(false)}>Monturas</a><a href="#visita" onClick={() => setMenuOpen(false)}>Tu visita</a><a href="#ubicacion" onClick={() => setMenuOpen(false)}>Ubicación</a>
+        <button className="button button-primary" onClick={() => setBookingOpen(true)}><CalendarDays size={18} /> Agendar examen</button>
+      </nav>
+    </header>
+    <main>
+      <section id="inicio" className="hero"><div className="hero-overlay" /><div className="hero-content"><span className="eyebrow eyebrow-light">Óptica en Barranquilla</span><h1>Tu estilo define<br /><em>tu mirada.</em></h1><p>Examen visual, lentes y monturas de diseño en un solo lugar. Más de 15 años mejorando tu visión y la de tu familia.</p><div className="hero-actions"><button className="button button-primary" onClick={() => setBookingOpen(true)}>Agendar examen visual <ArrowRight size={18} /></button><a className="button button-outline" href="#monturas">Ver monturas</a></div></div><div className="hero-stats"><div><strong>15+</strong><span>años cuidando la visión de Barranquilla</span></div><div><strong>Gratis</strong><span>examen visual con la compra de tus lentes</span></div><div><strong>$120.000</strong><span>precio de partida en monturas</span></div></div></section>
+      <section id="servicios" className="section services-section"><div className="section-heading"><div><span className="eyebrow">Servicios</span><h2>Todo para ver<br />bien y verte mejor</h2></div><p>Del examen a tus lentes, con atención cercana y sin que tengas que ir a otro lado.</p></div><div className="service-grid">{services.map(([title, desc, Icon], index) => { const ServiceIcon = Icon as React.ElementType; return <article className={index === 5 ? 'service-card service-card-dark' : 'service-card'} key={title as string}><div className="icon-box"><ServiceIcon size={25} /></div><h3>{title as string}</h3><p>{desc as string}</p></article>; })}</div></section>
+      <section id="monturas" className="section frames-section"><div className="section-heading"><div><span className="eyebrow">Monturas</span><h2>Un marco para cada rostro</h2></div><p>Pruébate las que te gusten en tienda. Hay opciones desde $120.000.</p></div><div className="frames-grid">{frames.map(frame => <article className={frame.featured ? 'frame-card frame-featured' : 'frame-card'} key={frame.name}><img src={frame.image} alt={frame.name} />{frame.featured && <span>{frame.name}</span>}</article>)}</div><div className="catalog-cta"><p>¿Quieres ver más modelos? Escríbenos o pasa por la tienda.</p><a className="button button-primary" href={whatsapp} target="_blank" rel="noreferrer">Pedir catálogo <ArrowRight size={18} /></a></div></section>
+      <section id="visita" className="section visit-section"><span className="eyebrow">Tu visita</span><h2>De la consulta a tus<br />gafas, en una sola visita</h2><div className="steps"><div><b>1</b><h3>Examen visual</h3><p>Medimos tu visión y te explicamos el resultado con calma.</p></div><div><b>2</b><h3>Escoge tu montura</h3><p>Pruébate varias y te asesoramos según tu rostro y tu estilo.</p></div><div><b>3</b><h3>Elige tus lentes</h3><p>Con filtro Blue UV, Transitions o progresivos, según lo que necesites.</p></div></div></section>
+      <section id="ubicacion" className="location-section"><div><span className="eyebrow">Visítanos</span><h2>Estamos en el<br />Éxito Murillo</h2><div className="contact-line"><MapPin /><p><strong>Dirección</strong>Éxito Murillo, carrera 27, Barranquilla</p></div><div className="contact-line"><Clock3 /><p><strong>Horario</strong>Lunes a sábado: 9:00 am – 7:00 pm<br />Domingos: hasta las 3:00 pm</p></div><div className="contact-line"><MessageCircle /><p><strong>WhatsApp</strong><a href={whatsapp} target="_blank" rel="noreferrer">Escríbenos para agendar</a></p></div></div><div className="location-card"><LocateFixed size={44} /><h3>Ven a hacerte tu<br />examen visual</h3><p>Es gratis cuando compras tus lentes con nosotros.</p><a className="button button-white" href="https://www.google.com/maps/search/?api=1&query=Exito+Murillo+Barranquilla" target="_blank" rel="noreferrer">Abrir en Google Maps</a></div></section>
+    </main>
+    <footer><div className="footer-main"><div><img src="/images/logo_vistamar.png" alt="Vistamar Óptica" /><p>Mejoramos tu visión y la de tu familia.</p></div><div><span>Explora</span><a href="#servicios">Servicios</a><a href="#monturas">Monturas</a><a href="#visita">Tu visita</a></div><div><span>Tienda</span><p>Éxito Murillo, carrera 27</p><p>Lun–sáb 9:00 am – 7:00 pm</p><p>Domingos hasta las 3:00 pm</p></div></div><div className="footer-bottom">© 2026 Vistamar Óptica, Barranquilla. Mejoramos tu visión y la de tu familia.</div></footer>
+    <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp"><MessageCircle /></a><BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
+  </div>;
 };
-
 export default App;
