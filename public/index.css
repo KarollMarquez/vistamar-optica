@@ -133,9 +133,9 @@
 .footer-main > div:first-child img {
   width: 300px;
   height: 150px;
-  object-fit: contain;
-  transform: scale(1.8);
-  transform-origin: left center;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
   margin-bottom: 10px;
 }
 .footer-main > div:nth-child(2) a {
@@ -153,7 +153,7 @@
 }
 .booking-field select { appearance: auto; }
 @media(max-width:900px){
-  .footer-main > div:first-child img { width: 240px; height: 120px; transform: scale(1.5); }
+  .footer-main > div:first-child img { width: 240px; height: 120px; }
 }
 
 .services-section .section-heading h2 {
