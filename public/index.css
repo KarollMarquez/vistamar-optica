@@ -29,3 +29,40 @@
     height: 180px;
   }
 }
+
+/* Ajuste visual final del hero. */
+.brand {
+  width: 276px;
+  height: 88px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 8px;
+}
+.hero h1 {
+  font-size: clamp(54px, 6vw, 88px);
+  margin-top: 32px;
+  margin-bottom: 24px;
+}
+.hero-content p {
+  font-size: 20px;
+  max-width: 560px;
+  margin-bottom: 26px;
+}
+.hero-stats {
+  margin-top: 42px;
+}
+.hero-stats > div {
+  padding: 20px 26px;
+}
+.hero-stats strong {
+  font-size: 34px;
+}
+.hero-stats span {
+  font-size: 14px;
+}
+@media(max-width:900px){
+  .brand { width: 180px; height: 60px; }
+  .hero h1 { font-size: 50px; margin-top: 26px; }
+  .hero-content p { font-size: 17px; }
+  .hero-stats { margin-top: 28px; }
+}
