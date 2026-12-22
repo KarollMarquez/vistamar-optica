@@ -66,3 +66,24 @@
   .hero-content p { font-size: 17px; }
   .hero-stats { margin-top: 28px; }
 }
+
+/* Escala compacta para que el hero completo entre en el viewport. */
+.site-header { padding-top: 12px; }
+.brand img { top: 53%; }
+.hero { padding-top: 155px; padding-bottom: 26px; }
+.hero h1 { font-size: clamp(42px, 4.5vw, 66px); margin-top: 22px; margin-bottom: 18px; }
+.hero-content p { font-size: 16px; max-width: 500px; margin-bottom: 20px; }
+.hero-actions { gap: 12px; }
+.hero-actions .button { padding: 13px 22px; }
+.hero-stats { margin-top: 24px; }
+.hero-stats > div { padding: 15px 20px; }
+.hero-stats strong { font-size: 28px; }
+.hero-stats span { font-size: 12px; }
+@media(max-width:900px){
+  .site-header { padding-top: 8px; }
+  .hero { padding-top: 145px; padding-bottom: 20px; }
+  .hero h1 { font-size: 43px; margin-top: 18px; margin-bottom: 14px; }
+  .hero-content p { font-size: 16px; }
+  .hero-actions .button { padding: 13px 18px; }
+  .hero-stats { margin-top: 20px; }
+}
