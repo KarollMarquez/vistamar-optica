@@ -7,11 +7,20 @@ interface BookingModalProps { isOpen: boolean; onClose: () => void; }
 const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1);
   const [timeOpen, setTimeOpen] = useState(false);
+  const [dateOpen, setDateOpen] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(() => { const now = new Date(); return new Date(now.getFullYear(), now.getMonth(), 1); });
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', date: '', time: '', service: 'Examen Visual' });
   if (!isOpen) return null;
 
   const update = (key: string, value: string) => setFormData(current => ({ ...current, [key]: value }));
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); if (!formData.time) { setTimeOpen(true); return; } setStep(2); };
+  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); if (!formData.date) { setDateOpen(true); return; } if (!formData.time) { setTimeOpen(true); return; } setStep(2); };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const firstDay = calendarMonth.getDay();
+  const daysInMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+  const calendarDays = Array.from({ length: firstDay + daysInMonth }, (_, index) => index < firstDay ? null : index - firstDay + 1);
+  const formatDateValue = (day: number) => `${calendarMonth.getFullYear()}-${String(calendarMonth.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const monthTitle = calendarMonth.toLocaleDateString('es-CO', { month: 'long', year: 'numeric' });
+  const isPastDay = (day: number) => new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), day) < today;
   const calendarUrl = () => {
     const start = new Date(`${formData.date}T${formData.time}:00`);
     const end = new Date(start.getTime() + 60 * 60 * 1000);
@@ -39,7 +48,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
           <label className="booking-field booking-field-full"><span>Nombre completo</span><input required type="text" placeholder="Andrés Pérez" value={formData.name} onChange={e => update('name', e.target.value)} /></label>
           <label className="booking-field"><span>Correo electrónico</span><input required type="email" placeholder="andres@email.com" value={formData.email} onChange={e => update('email', e.target.value)} /></label>
           <label className="booking-field"><span>Celular / WhatsApp</span><input required type="tel" placeholder="321 000 0000" value={formData.phone} onChange={e => update('phone', e.target.value)} /></label>
-          <label className="booking-field"><span>Fecha</span><input required type="date" min={new Date().toISOString().split('T')[0]} value={formData.date} onChange={e => update('date', e.target.value)} /></label>
+          <div className="booking-field"><span>Fecha</span><div className="booking-select-wrap"><button type="button" className="booking-select booking-date-select" onClick={() => setDateOpen(open => !open)}><span>{formData.date ? formData.date.split('-').reverse().join('/') : 'dd/mm/aaaa'}</span><IconMap.calendar /></button>{dateOpen && <div className="booking-calendar" role="dialog" aria-label="Seleccionar fecha"><div className="calendar-head"><button type="button" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}>‹</button><strong>{monthTitle}</strong><button type="button" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}>›</button></div><div className="calendar-weekdays">{['Do','Lu','Ma','Mi','Ju','Vi','Sá'].map(day => <span key={day}>{day}</span>)}</div><div className="calendar-days">{calendarDays.map((day, index) => day === null ? <span key={`empty-${index}`} /> : <button type="button" disabled={isPastDay(day)} className={formData.date === formatDateValue(day) ? 'calendar-day selected' : 'calendar-day'} onClick={() => { update('date', formatDateValue(day)); setDateOpen(false); }}>{day}</button>)}</div><div className="calendar-actions"><button type="button" onClick={() => { update('date', ''); setDateOpen(false); }}>Borrar</button><button type="button" onClick={() => { const now = new Date(); setCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1)); update('date', formatDateValue(now.getDate())); setDateOpen(false); }}>Hoy</button></div></div>}</div></div>
           <div className="booking-field"><span>Hora</span><div className="booking-select-wrap"><button type="button" className="booking-select" aria-haspopup="listbox" aria-expanded={timeOpen} onClick={() => setTimeOpen(open => !open)}><span>{formData.time ? ({'09:00':'09:00 AM','10:00':'10:00 AM','11:00':'11:00 AM','14:00':'02:00 PM','15:00':'03:00 PM','16:00':'04:00 PM','17:00':'05:00 PM','18:00':'06:00 PM'} as Record<string,string>)[formData.time] : 'Selecciona...'}</span><b>⌄</b></button>{timeOpen && <div className="booking-options" role="listbox">{[['09:00','09:00 AM'],['10:00','10:00 AM'],['11:00','11:00 AM'],['14:00','02:00 PM'],['15:00','03:00 PM'],['16:00','04:00 PM'],['17:00','05:00 PM'],['18:00','06:00 PM']].map(([value, label]) => <button type="button" role="option" aria-selected={formData.time === value} className={formData.time === value ? 'booking-option selected' : 'booking-option'} key={value} onClick={() => { update('time', value); setTimeOpen(false); }}>{label}</button>)}</div>}</div></div>
         </div>
         <button type="submit" className="booking-submit">Confirmar cita <IconMap.calendar /></button><p className="booking-note">Se enviará una invitación a {OWNER_EMAIL} y a tu correo.</p>
