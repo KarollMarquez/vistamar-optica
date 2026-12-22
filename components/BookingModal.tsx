@@ -6,11 +6,12 @@ interface BookingModalProps { isOpen: boolean; onClose: () => void; }
 
 const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1);
+  const [timeOpen, setTimeOpen] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', date: '', time: '', service: 'Examen Visual' });
   if (!isOpen) return null;
 
   const update = (key: string, value: string) => setFormData(current => ({ ...current, [key]: value }));
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); setStep(2); };
+  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); if (!formData.time) { setTimeOpen(true); return; } setStep(2); };
   const calendarUrl = () => {
     const start = new Date(`${formData.date}T${formData.time}:00`);
     const end = new Date(start.getTime() + 60 * 60 * 1000);
@@ -39,7 +40,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) => {
           <label className="booking-field"><span>Correo electrónico</span><input required type="email" placeholder="andres@email.com" value={formData.email} onChange={e => update('email', e.target.value)} /></label>
           <label className="booking-field"><span>Celular / WhatsApp</span><input required type="tel" placeholder="321 000 0000" value={formData.phone} onChange={e => update('phone', e.target.value)} /></label>
           <label className="booking-field"><span>Fecha</span><input required type="date" min={new Date().toISOString().split('T')[0]} value={formData.date} onChange={e => update('date', e.target.value)} /></label>
-          <label className="booking-field"><span>Hora</span><select required value={formData.time} onChange={e => update('time', e.target.value)}><option value="">Selecciona...</option><option value="09:00">09:00 AM</option><option value="10:00">10:00 AM</option><option value="11:00">11:00 AM</option><option value="14:00">02:00 PM</option><option value="15:00">03:00 PM</option><option value="16:00">04:00 PM</option><option value="17:00">05:00 PM</option><option value="18:00">06:00 PM</option></select></label>
+          <div className="booking-field"><span>Hora</span><div className="booking-select-wrap"><button type="button" className="booking-select" aria-haspopup="listbox" aria-expanded={timeOpen} onClick={() => setTimeOpen(open => !open)}><span>{formData.time ? ({'09:00':'09:00 AM','10:00':'10:00 AM','11:00':'11:00 AM','14:00':'02:00 PM','15:00':'03:00 PM','16:00':'04:00 PM','17:00':'05:00 PM','18:00':'06:00 PM'} as Record<string,string>)[formData.time] : 'Selecciona...'}</span><b>⌄</b></button>{timeOpen && <div className="booking-options" role="listbox">{[['09:00','09:00 AM'],['10:00','10:00 AM'],['11:00','11:00 AM'],['14:00','02:00 PM'],['15:00','03:00 PM'],['16:00','04:00 PM'],['17:00','05:00 PM'],['18:00','06:00 PM']].map(([value, label]) => <button type="button" role="option" aria-selected={formData.time === value} className={formData.time === value ? 'booking-option selected' : 'booking-option'} key={value} onClick={() => { update('time', value); setTimeOpen(false); }}>{label}</button>)}</div>}</div></div>
         </div>
         <button type="submit" className="booking-submit">Confirmar cita <IconMap.calendar /></button><p className="booking-note">Se enviará una invitación a {OWNER_EMAIL} y a tu correo.</p>
       </form> : <div className="booking-success"><div className="booking-success-icon"><IconMap.check /></div><h4>¡Cita agendada!</h4><p>Te esperamos el <strong>{formData.date}</strong> a las <strong>{formData.time}</strong>.</p><button className="booking-submit" onClick={() => window.open(calendarUrl(), '_blank')}>Ver en Google Calendar <IconMap.calendar /></button><button className="booking-whatsapp" onClick={finalize}>Confirmar por WhatsApp <IconMap.phone /></button></div>}</div>
