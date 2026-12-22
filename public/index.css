@@ -157,8 +157,9 @@
 }
 
 .services-section .section-heading h2 {
-  font-size: clamp(36px, 4vw, 58px);
+  font-size: 44px !important;
+  line-height: 1.02;
 }
 @media(max-width:900px){
-  .services-section .section-heading h2 { font-size: 38px; }
+  .services-section .section-heading h2 { font-size: 32px !important; }
 }
