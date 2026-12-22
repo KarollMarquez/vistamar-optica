@@ -87,3 +87,11 @@
   .hero-actions .button { padding: 13px 18px; }
   .hero-stats { margin-top: 20px; }
 }
+
+/* Logo más proporcionado respecto al menú. */
+.brand { width: 220px; height: 70px; }
+.brand img { width: 220px; height: 220px; }
+@media(max-width:900px){
+  .brand { width: 155px; height: 52px; }
+  .brand img { width: 155px; height: 155px; }
+}
