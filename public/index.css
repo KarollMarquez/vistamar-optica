@@ -155,3 +155,10 @@
 @media(max-width:900px){
   .footer-main > div:first-child img { width: 240px; height: 120px; transform: scale(1.5); }
 }
+
+.services-section .section-heading h2 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+@media(max-width:900px){
+  .services-section .section-heading h2 { font-size: 38px; }
+}
